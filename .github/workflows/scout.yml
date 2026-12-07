@@ -13,6 +13,10 @@ jobs:
   scout:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: portwatch-vi-main/portwatch-vi-main
+
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
@@ -20,7 +24,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Instalar dependências
         run: npm install --no-package-lock --no-audit --no-fund
